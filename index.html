@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ModCore-Demo</title>
+  <link rel="icon" type="image/png" href="./logo_MC/Copilot_20260610_204152.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand">ModCore</div>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+      </nav>
+      <div class="nav-actions">
+        <!-- Search icon removed as requested -->
+        <button class="icon-btn header-cart cart-btn" aria-label="Ver carrito">🛒<span id="cart-count" class="cart-badge" style="display:none;">0</span></button>
+        <button class="btn outline" id="sub-btn">Suscripción</button>
+        <span id="sub-badge" class="sub-badge hidden"></span>
+        <button class="btn primary" id="header-login-btn">Iniciar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">Componentes <span class="accent">Nuevos y Accesibles</span> de <br><span class="accent">Calidad</span></h1>
+        <p class="hero-sub">Descubre los mejores productos de computadoras con garantía. Audífonos, periféricos, sillas gamer y más con temática RGB y precios increíbles.</p>
+
+        <div class="hero-cta">
+          <a class="btn cta primary" href="products.html" data-action="products" data-url="products.html">Ver Productos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="featured">
+      <div class="container">
+        <h2 class="featured-title">Productos <span class="accent">Destacados</span></h2>
+        <p class="muted">Los mejores productos seleccionados especialmente para ti</p>
+
+        <div class="products-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <img src="https://www.dreiztgamer.com/cdn/shop/files/2_280c0f6d-cdb4-4582-977d-9b140a113330.webp?v=1752602871&width=1500" alt="Audífonos RGB">
+              <span class="badge green">Nuevo</span>
+            </div>
+            <div class="product-body">
+              <small class="cat">Audífonos</small>
+              <h3>Audífonos Gaming RGB Pro</h3>
+              <div class="price"><strong>$16.99</strong> <span class="old">$20.99</span></div>
+              <div class="promo-label">Promoción Especial</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="https://m.media-amazon.com/images/I/71NrnvPjcLL._AC_SL1500_.jpg" alt="Teclado RGB">
+              <span class="badge">Excelente</span>
+            </div>
+            <div class="product-body">
+              <small class="cat">Periféricos</small>
+              <h3>Teclado Mecánico RGB</h3>
+              <div class="price"><strong>$20.65</strong> <span class="old">$29.99</span></div>
+              <div class="promo-label">Promoción Especial</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="https://m.media-amazon.com/images/I/41iWCRdgAhL.jpg" alt="Silla Gamer">
+              <span class="badge yellow">Muy bueno</span>
+            </div>
+            <div class="product-body">
+              <small class="cat">Sillas Gamer</small>
+              <h3>Silla Gamer Elite</h3>
+              <div class="price"><strong>$1.99</strong> <span class="old">$4.99</span></div>
+              <div class="promo-label">Promoción Especial</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="https://m.media-amazon.com/images/I/71UHFuhm66L._UF350,350_QL80_.jpg" alt="Ventilador RGB">
+              <span class="badge green">Nuevo</span>
+            </div>
+            <div class="product-body">
+              <small class="cat">Ventiladores</small>
+              <h3>Ventilador RGB 120mm</h3>
+              <div class="price"><strong>$24.99</strong> <span class="old">$39.99</span></div>
+              <div class="promo-label">Promoción Especial</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="center-cta"><a class="btn outline" href="products.html">Ver Todos los Productos →</a></div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <h2>Categorías <span class="accent">Populares</span></h2>
+        <p class="muted">Explora nuestra amplia selección de productos organizados por categorías</p>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <div class="card-media">
+              <img src="https://i5.walmartimages.com/seo/Joernso-G2000-Headphone-Light-Effect-Noise-Reduction-Strong-Bass-Stereo-Sound-Wired-Gaming-Headset-for-Home_9e943cdc-8a18-4703-8c59-4a07c9c93058.28181dc0ebc7a481d11f241d9ecca701.jpeg" alt="Audífonos">
+            </div>
+            <div class="card-body">
+              <h3>Audífonos</h3>
+              <p class="count">9 productos disponibles</p>
+              <div class="mini-products">
+                <a class="mini-item" href="product.html?sku=audifonos-pro">Audífonos Gaming RGB Pro</a>
+                <a class="mini-item" href="product.html?sku=audifonos-lite">Audífonos Lite</a>
+              </div>
+              <a class="btn outline" href="#" data-action="products" data-url="products.html?category=audifonos">Ver Productos</a>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="card-media">
+              <img src="https://c8.alamy.com/comp/2GTEJD3/inside-view-of-black-high-end-custom-colorful-illuminated-bright-rainbow-rgb-led-gaming-pc-computer-power-hardware-and-technology-concept-background-2GTEJD3.jpg" alt="RGB">
+            </div>
+            <div class="card-body">
+              <h3>RGB</h3>
+              <p class="count">6 productos disponibles</p>
+              <div class="mini-products">
+                <a class="mini-item" href="product.html?sku=led-strip">Tira LED RGB</a>
+                <a class="mini-item" href="product.html?sku=rgb-controller">Controlador RGB</a>
+              </div>
+              <a class="btn outline" href="#" data-action="products" data-url="products.html?category=rgb">Ver Productos</a>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="card-media">
+              <img src="https://thegadgetflow.com/wp-content/uploads/2022/06/SteelSeries-Apex-Pro-Mini-Wireless-compact-keyboard-02-1200x900.jpeg" alt="Periféricos">
+            </div>
+            <div class="card-body">
+              <h3>Periféricos</h3>
+              <p class="count">9 productos disponibles</p>
+              <div class="mini-products">
+                <a class="mini-item" href="product.html?sku=mouse-pro">Mouse Gaming</a>
+                <a class="mini-item" href="product.html?sku=keyboard-basic">Teclado Básico</a>
+              </div>
+              <a class="btn outline" href="#" data-action="products" data-url="products.html?category=perifericos">Ver Productos</a>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="card-media">
+              <img src="https://cdn.mos.cms.futurecdn.net/nMaN9YzX4vgSGrTZxsQHS9-1024-80.jpeg" alt="Tarjetas Graficas">
+            </div>
+            <div class="card-body">
+              <h3>Tarjetas Graficas</h3>
+              <p class="count">10 productos disponibles</p>
+              <div class="mini-products">
+                <a class="mini-item" href="product.html?sku=ssd-1tb">SSD 1TB</a>
+                <a class="mini-item" href="product.html?sku=gpu-rx">GPU RX</a>
+              </div>
+              <a class="btn outline" href="#" data-action="products" data-url="products.html?category=componentes">Ver Productos</a>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="card-media">
+              <img src="https://m.media-amazon.com/images/I/71cwyZ+V2vL._UF894,1000_QL80_.jpg" alt="Sillas">
+            </div>
+            <div class="card-body">
+              <h3>Sillas Gamer</h3>
+              <p class="count">9 productos disponibles</p>
+              <div class="mini-products">
+                <a class="mini-item" href="product.html?sku=silla-elite">Silla Gamer Elite</a>
+                <a class="mini-item" href="product.html?sku=silla-lite">Silla Lite</a>
+              </div>
+              <a class="btn outline" href="products.html?category=sillas" data-action="products" data-url="products.html?category=sillas">Ver Productos</a>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <div class="card-media">
+              <img src="https://m.media-amazon.com/images/I/81MH+nx+shL._AC_SX522_.jpg" alt="Accesorios">
+            </div>
+            <div class="card-body">
+              <h3>Placas Madres</h3>
+              <p class="count">6 productos disponibles</p>
+              <div class="mini-products">
+                <a class="mini-item" href="product.html?sku=cable-usb">MSI</a>
+                <a class="mini-item" href="product.html?sku=hub-usb">Azus</a>
+              </div>
+              <a class="btn outline" href="#" data-action="products" data-url="products.html?category=accesorios">Ver Productos</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Beneficios -->
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <div class="benefit">
+          <div class="benefit-icon">✅</div>
+          <h4>Garantía de Calidad</h4>
+          <p>Todos nuestros productos estan enfocados en ofrecer el maximo rendimiento</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🚚</div>
+          <h4>Envío Rápido</h4>
+          <p>Entrega en 24-48 horas en toda la ciudad</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🎧</div>
+          <h4>Soporte 12/7</h4>
+          <p>Atención al cliente disponible las 12 horas del día</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">ModCore</div>
+          <p>Tu tienda de confianza para productos de computadoras Nuevos de alta calidad.</p>
+          <div class="socials"> <a href="https://www.facebook.com/axel.araica.14">F</a> <a href="https://twitter.com/axel_araica">X</a> <a href="https://www.instagram.com/axel_araica/">I</a> </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Categorías</h5>
+          <ul>
+            <li><a href="products.html?category=audifonos">Audífonos</a></li>
+            <li><a href="products.html?category=rgb">RGB</a></li>
+            <li><a href="products.html?category=perifericos">Periféricos</a></li>
+            <li><a href="products.html?category=componentes">Tarjetas Graficas</a></li>
+            <li><a href="products.html?category=sillas">Sillas Gamer</a></li>
+            <li><a href="products.html?category=accesorios">Placas Madres</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Información</h5>
+          <ul>
+            <li><p>Sobre Nosotros</p></li>
+            <li><p>Política de Devoluciones</p></li>
+            <li><p>Términos y Condiciones</p></li>
+            <li><p>Privacidad</p></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <ul class="contact-list">
+            <li>📞 +505 2415-9688</li>
+            <li>✉️ info@modcore.com</li>
+            <li>📍 Managua, Nicaragua</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+<!-- Login Modal -->
+<div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-panel">
+    <button class="modal-close" aria-label="Cerrar">×</button>
+    <h3 id="modal-title">Iniciar Sesión</h3>
+    <p>Necesitas iniciar sesión para ver los detalles del producto.</p>
+    <form id="login-form">
+      <label>
+        Correo
+        <input type="email" id="login-email" required placeholder="tu@correo.com">
+      </label>
+      <label>
+        Contraseña
+        <input type="password" id="login-pass" required placeholder="********">
+      </label>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">Iniciar Sesión</button>
+        <button type="button" class="btn outline" id="modal-cancel">Cancelar</button>
+      </div>
+      <p class="modal-note" style="margin-top:12px; font-size:0.95rem;">
+        ¿No tienes cuenta? <button type="button" id="open-register-btn" class="link-button">Regístrate</button>
+      </p>
+    </form>
+  </div>
+</div>
+
+
+<!-- Modal Registro -->
+<div id="register-modal" class="modal hidden">
+    <div class="modal-panel">
+        <button class="modal-close" id="register-close">
+            ✕
+        </button>
+        <h3>Crear Cuenta</h3>
+        <form id="register-form">
+            <label>
+                Correo Gmail
+                <input
+                    type="email"
+                    id="register-email"
+                    placeholder="ejemplo@gmail.com"
+                    required
+                >
+            </label>
+            <label>
+                Contraseña
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="********"
+                    required
+                >
+            </label>
+            <div class="modal-actions">
+                <button type="submit" class="btn primary">
+                    Registrarse
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Subscription Modal -->
+<div id="sub-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+  <div class="modal-panel">
+    <button class="modal-close sub-close" aria-label="Cerrar">×</button>
+    <h3 id="sub-modal-title">Suscríbete y obtén beneficios</h3>
+    <p>Elige un plan y disfruta de descuentos, envío prioritario y recompensas.</p>
+    <div class="plans" style="display:flex;gap:12px;margin-top:12px">
+      <div class="plan-card" data-plan="Stater-Gamer">
+        <h4>Stater-Gamer</h4>
+        <div class="plan-price">$5 / mes</div>
+        <ul><li>Descuento 3%</li><li>En perifericos Basicos. "Mouse,Teclado,Pads"</li></ul>
+      </div>
+      <div class="plan-card" data-plan="Pro-Builder">
+        <h4>Pro-Builder</h4>
+        <div class="plan-price">$10 / mes</div>
+        <ul><li>Descuento 7%</li><li>En componentes medios."Ram,SSD,Fuentes</li></ul>
+      </div>
+      <div class="plan-card" data-plan="Elite-Modder">
+        <h4>Elite-Modder</h4>
+        <div class="plan-price">$15 / mes</div>
+        <ul><li>Descuento 10%</li><li>En GPUs,CPUs y Placa madre + 5% adicional en perifericos</li><li>Beneficios exclusivos<ul><li>Soporte prioritario.</li><li>Acceso a eventos privados online (Torneos Gaming).</li><li>Acceso a subasta anual de una PC gamer completa en el aniversario de ModCore.</li></ul></li></ul>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+      <button class="btn primary" id="sub-purchase">Pagar suscripción</button>
+      <button class="btn outline sub-cancel" type="button">Cancelar</button>
+      <div id="sub-msg" style="margin-left:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+</div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="cart.js"></script>
+  <script src="data.js"></script>
+  <script src="interf_carrit.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

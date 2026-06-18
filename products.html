@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos - ModCore</title>
+  <link rel="icon" type="image/png" href="./logo_MC/Copilot_20260610_204152.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script src="interf_carrit.js"></script>
+  <!-- Script that consumes my API -->
+  <script>
+    async function cargarProductos() {
+      try {
+        const res = await fetch("http://localhost:4000/productos");
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        const productos = await res.json();
+        if (Array.isArray(productos) && productos.length > 0) {
+          ModCoreData.save(productos);
+          console.log("Backend productos stored in localStorage:", productos);
+        }
+      } catch (error) {
+        console.error("Error loading backend products, falling back to static data:", error);
+        // Fallback to static data already in localStorage via ModCoreData
+      }
+    }
+  </script>
+  <style>
+    /* Small overrides to give a futuristic first-tab look */
+    body{background:linear-gradient(180deg,#06102a,#071833);}
+    .products-page{padding:48px 0}
+    .products-hero{padding:40px 0;text-align:center;color:#cfefff}
+  .products-hero h1{font-family:Montserrat; font-size:2.4rem}
+    .products-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .product-tile{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+    .product-tile img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .product-tile h4{margin:8px 0}
+    @media(max-width:900px){.products-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand">ModCore</div>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn header-cart cart-btn" aria-label="Ver carrito">🛒<span id="cart-count" class="cart-badge" style="display:none;">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="products-page container">
+    <section id="products-hero" class="products-hero">
+      <h1 id="products-title">Tarjeta Graficas</h1>
+      <p id="products-sub" class="muted">Explora nuestra selección — interfaz futurista aplicada</p>
+    </section>
+
+    <section id="products-list" class="products-list">
+      <!-- Product tiles rendered here -->
+    </section>
+  </main>
+  <script>
+    function getCategoryFromQuery(){
+      const p = new URLSearchParams(location.search);
+      return p.get('category');
+    }
+
+    function renderProducts(category){
+      const list = document.getElementById('products-list');
+      list.innerHTML = '';
+      const products = ModCoreData.getProducts();
+      const filtered = category ? products.filter(p=>p.cat===category) : products;
+      document.getElementById('products-title').textContent = category ? (category.charAt(0).toUpperCase()+category.slice(1)) : 'Productos';
+      filtered.forEach(p=>{
+  const art = document.createElement('article'); art.className='product-tile';
+  art.innerHTML = `<img src="${p.img}" alt="${p.title}"><h4>${p.title}</h4><p class="price"><strong>${p.price}</strong></p><div style="display:flex;gap:8px;margin-top:8px"><a class="btn outline" href="product.html?sku=${p.sku}" data-action="details" data-url="product.html?sku=${p.sku}">Ver Detalle</a><button type="button" class="btn add" data-add-sku="${p.sku}">Agregar al carrito</button></div>`;
+        list.appendChild(art);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async function(){
+      const cat = getCategoryFromQuery();
+      await cargarProductos();
+      renderProducts(cat);
+      // add to cart buttons
+      document.getElementById('products-list').addEventListener('click', function(e){
+        const btn = e.target.closest('[data-add-sku]'); if(!btn) return; const sku = btn.getAttribute('data-add-sku');
+        ModCoreCart.add(sku,1);
+        if (window.ModCoreCartUI) {
+          window.ModCoreCartUI.updateCount();
+          window.ModCoreCartUI.showToast('Producto añadido al carrito');
+        }
+      });
+
+      // handle event-based add-to-cart (dispatched after login intent)
+      window.addEventListener('modcore:add-to-cart', function(ev){
+        const sku = ev.detail && ev.detail.sku;
+        if(!sku) return;
+        ModCoreCart.add(sku, 1);
+        if (window.ModCoreCartUI) {
+          window.ModCoreCartUI.updateCount();
+          window.ModCoreCartUI.showToast('Producto añadido al carrito');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

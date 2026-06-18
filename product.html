@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de Producto - ModCore</title>
+  <link rel="icon" type="image/png" href="./logo_MC/Copilot_20260610_204152.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script src="interf_carrit.js"></script>
+  <style>
+    body{background:linear-gradient(180deg,#06102a,#071833)}
+    .product-detail{padding:36px 0;color:#fff}
+    .product-hero{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+    .product-hero img{width:100%;border-radius:10px}
+    .product-meta h1{margin:0 0 8px}
+    .product-meta .price{font-size:1.4rem;color:var(--accent);margin-bottom:12px}
+    @media(max-width:900px){.product-hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand">ModCore</div>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn header-cart cart-btn" aria-label="Ver carrito">🛒<span id="cart-count" class="cart-badge" style="display:none;">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container product-detail">
+    <div class="product-hero">
+      <div>
+        <img id="prod-img" src="" alt="">
+      </div>
+      <div class="product-meta">
+        <h1 id="prod-title">Producto</h1>
+        <div class="price" id="prod-price">$0.00</div>
+        <p id="prod-desc">Descripción breve.</p>
+        <a class="btn cta primary" id="buy-btn" href="#">Comprar ahora</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const sku = params.get('sku') || 'audifonos-pro';
+    const prod = ModCoreData.getProductBySku(sku) || ModCoreData.getProductBySku('audifonos-pro');
+    document.getElementById('prod-title').textContent = prod.title;
+    document.getElementById('prod-img').src = prod.img;
+    document.getElementById('prod-img').alt = prod.title;
+    document.getElementById('prod-price').textContent = prod.price;
+    document.getElementById('prod-desc').textContent = prod.desc;
+
+    // buy button: add to cart then go to checkout
+    document.getElementById('buy-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      if (window.ModCoreCart) {
+        ModCoreCart.add(sku, 1);
+      }
+      if (window.ModCoreCartUI) {
+        window.ModCoreCartUI.updateCount();
+        window.ModCoreCartUI.showToast('Producto añadido al carrito');
+      }
+      window.location.href = 'checkout.html';
+    });
+  </script>
+</body>
+</html>

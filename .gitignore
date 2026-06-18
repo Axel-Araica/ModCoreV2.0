@@ -1,0 +1,8 @@
+node_modules
+.env
+
+# Project structure:
+# - app.js: Main Express server (port 4000, /login endpoint, /productos route needed)
+# - conexionSQL.js: SQL Server connection config (uses env vars DB_SERVER, DB_USER, DB_PASSWORD, DB_PORT, DB_NAME)
+# - testconexion.js: Connection test utility (run with 'node testconexion.js')
+# - data.js, cart.js: Frontend data & cart management modules

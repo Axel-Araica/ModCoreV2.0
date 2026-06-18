@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - ModCore</title>
+  <link rel="icon" type="image/png" href="./logo_MC/Copilot_20260610_204152.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root{
+  --bg:#050d23;
+  --card:#0b1738;
+  --card-hover:#11204b;
+  --accent:#00cfff;
+  --accent2:#00ffcc;
+  --text:#ffffff;
+  --muted:#a9b4d0;
+}
+.checkout{
+  padding:40px 0;
+}
+.checkout h2{
+  margin-bottom:20px;
+  font-size:2rem;
+  color:var(--text);
+}
+.checkout-grid{
+  display:grid;
+  grid-template-columns:1fr 350px;
+  gap:24px;
+}
+.card{
+  background:linear-gradient(
+    145deg,
+    rgba(11,23,56,.95),
+    rgba(7,15,35,.95)
+  );
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+.checkout-form{
+  max-width:none;
+}
+label{
+  display:block;
+  margin-bottom:16px;
+  color:var(--muted);
+  font-size:.95rem;
+}
+input,
+select{
+  width:100%;
+  margin-top:6px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+  color:white;
+  transition:.25s;
+}
+input:focus,
+select:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(0,207,255,.15);
+}
+.btn.primary{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+  color:#00131f;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn.primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,207,255,.35);
+}
+.pay-method{
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:600;
+  min-width:110px;
+  text-align:center;
+}
+.pay-method.card{
+  background:#1d3557;
+  color:#7ed7ff;
+}
+.pay-method.paypal{
+  background:#17395d;
+  color:#4eb8ff;
+}
+.pay-method.transfer{
+  background:#1f3d33;
+  color:#59ffb7;
+}
+#summary ul{
+  list-style:none;
+  padding:0;
+  margin:15px 0;
+}
+#summary li{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.hidden{
+  display:none;
+}
+.modal-panel{
+  width:min(95%,650px);
+  background:#09142f;
+  border-radius:20px;
+  padding:28px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.modal-panel h3{
+  margin-bottom:20px;
+  color:white;
+}
+.modal-close{
+  position:absolute;
+  right:18px;
+  top:12px;
+  background:none;
+  border:none;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+@media(max-width:768px){
+  .checkout-grid{
+    grid-template-columns:1fr;
+  }
+  .modal-panel{
+    width:95%;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand">ModCore</div>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn header-cart cart-btn" aria-label="Ver carrito">🛒<span id="cart-count" class="cart-badge" style="display:none;">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container checkout">
+    <h2>💳 Finalizar Compra</h2>
+    <div class="checkout-grid" style="display:grid;grid-template-columns:1fr 320px;gap:20px">
+      <div>
+        <div id="summary" class="card sumary-card"></div>
+        <form id="pay-form" class="card checkout-form" style="margin-top:12px">
+          <label>Nombre completo<input required id="name"></label>
+          <label>Correo<input type="email" required id="email"></label>
+          <label>Método de pago
+            <div style="display:flex;gap:12px;align-items:center">
+              <select id="method"><option value="card">Tarjeta</option><option value="paypal">PayPal</option><option value="transfer">Transferencia</option></select>
+              <span id="pay-indicator" class="pay-method">Tarjeta</span>
+            </div>
+          </label>
+          <div style="margin-top:12px"><button class="btn primary" id="pay-btn">Pagar ahora (simulado)</button></div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal para datos de pago -->
+  <div id="pay-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+      <button class="modal-close" id="modal-close">×</button>
+      <h3 id="pay-modal-title">Finalizar compra</h3>
+      <form id="modal-form">
+        <div style="margin:8px 0"><label>Nombre en la tarjeta<input id="card-name" required></label></div>
+        <div style="display:flex;gap:8px">
+          <div style="flex:2"><label>Número de tarjeta<input id="card-number" required placeholder="XXXX XXXX XXXX XXXX"></label></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <label>Expiración<input id="card-exp" placeholder="MM/AA" required></label>
+            <label>CVV<input id="card-cvv" placeholder="123" required></label>
+          </div>
+        </div>
+        <div style="margin-top:8px"><label>Dirección de facturación<input id="billing" required></label></div>
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button type="button" class="btn outline" id="modal-cancel">Cancelar</button>
+          <button type="submit" class="btn primary">Confirmar pago (simulado)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function renderSummary(){
+      const cart = ModCoreCart.list();
+      const summaryEl = document.getElementById('summary');
+      if(cart.length===0){ summaryEl.innerHTML='<p class="muted">Carrito vacío</p>'; return }
+
+      // build line items and compute subtotal
+      let html = '<h4>Resumen</h4><ul>';
+      let subtotal = 0;
+      cart.forEach(i=>{
+        const p = ModCoreData.getProductBySku(i.sku) || { title: i.sku, price: '$0' };
+        const price = parseFloat((p.price||'$0').replace(/[^0-9\.]/g,''))||0;
+        subtotal += price * i.qty;
+        html += `<li>${p.title} x ${i.qty} - ${p.price}</li>`;
+      });
+      html += '</ul>';
+
+      // check subscription and determine discount percent
+      let discountPercent = 0;
+      try{
+        const raw = localStorage.getItem('modcore_subscription');
+        if(raw){ const sub = JSON.parse(raw); const plan = (sub.plan||'').toLowerCase(); if(plan==='basica') discountPercent = 0.03; else if(plan==='oro') discountPercent = 0.08; else if(plan==='platino') discountPercent = 0.15; }
+      }catch(e){ discountPercent = 0; }
+
+      const discountAmount = subtotal * discountPercent;
+      const total = Math.max(0, subtotal - discountAmount);
+
+      // render breakdown
+      html += `<div style="margin-top:8px">`;
+      html += `<div>Subtotal: <strong>$${subtotal.toFixed(2)}</strong></div>`;
+      if(discountPercent>0){ html += `<div>Descuento de suscripción (${Math.round(discountPercent*100)}%): <strong>-$${discountAmount.toFixed(2)}</strong></div>`; }
+      html += `<div style="margin-top:6px"><strong>Total a pagar: $${total.toFixed(2)}</strong></div>`;
+      html += `</div>`;
+
+      // if applicable, show small note about subscription
+      if(discountPercent>0){ html += `<div style="margin-top:8px;color:rgba(255,255,255,0.8)">Tu descuento de suscripción se aplicó automáticamente.</div>`; }
+
+      summaryEl.innerHTML = html;
+    }
+    document.addEventListener('DOMContentLoaded', function(){ renderSummary();
+      const method = document.getElementById('method');
+      const indicator = document.getElementById('pay-indicator');
+      function updateIndicator(){ const v = method.value; indicator.textContent = method.options[method.selectedIndex].text; indicator.className = 'pay-method ' + (v==='card'?'card':(v==='paypal'?'paypal':'transfer')); }
+      method.addEventListener('change', updateIndicator); updateIndicator();
+
+        const payForm = document.getElementById('pay-form');
+        const modal = document.getElementById('pay-modal');
+        const modalClose = document.getElementById('modal-close');
+        const modalCancel = document.getElementById('modal-cancel');
+        const modalForm = document.getElementById('modal-form');
+
+        function showModal(){ modal.classList.remove('hidden'); modal.setAttribute('aria-hidden','false'); }
+        function hideModal(){ modal.classList.add('hidden'); modal.setAttribute('aria-hidden','true'); }
+
+        // Submit flow: open modal for card, different flow for paypal/transfer
+        payForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const methodVal = method.value;
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          if(!name || !email){
+            Swal.fire({
+              title: 'Campos incompletos',
+              text: 'Por favor completa nombre y correo.',
+              icon: 'warning',
+              background:'#0a1435',
+              color:'#fff',
+              confirmButtonColor:'#00bfff'
+            });
+            return;
+          }
+
+          if(methodVal === 'card'){
+            // open modal to collect card details
+            showModal();
+            } else if(methodVal === 'paypal'){
+              Swal.fire({
+                title: 'Pagar con PayPal',
+                input: 'email',
+                inputLabel: 'Introduce tu correo de PayPal',
+                inputPlaceholder: 'tu@correo.com',
+                showCancelButton: true,
+                confirmButtonText: 'Simular pago',
+                cancelButtonText: 'Cancelar',
+                inputValidator: (value) => {
+                  if (!value) return 'Por favor ingresa un correo válido';
+                },
+                background:'#0a1435',
+                color:'#fff',
+                confirmButtonColor:'#00bfff',
+                cancelButtonColor:'#d33'
+              }).then((result)=>{
+                if(result.isConfirmed){
+                  const paymail = result.value;
+                  Swal.fire({
+                    title: 'Confirmar pago',
+                    text: 'Simular pago vía PayPal con ' + paymail + '?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, pagar',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonColor: '#00bfff',
+                    cancelButtonColor: '#d33',
+                    background:'#0a1435',
+                    color:'#fff'
+                  }).then((r)=>{
+                    if(r.isConfirmed){
+                      ModCoreCart.clear();
+                      Swal.fire({
+                        title: 'Pago simulado',
+                        text: 'Pago simulado vía PayPal completado. Gracias.',
+                        icon: 'success',
+                        background:'#0a1435',
+                        color:'#fff',
+                        confirmButtonColor:'#00bfff'
+                      }).then(()=>{ location.reload(); });
+                    }
+                  });
+                }
+              });
+              } else if(methodVal === 'transfer'){
+
+          Swal.fire({
+            title: 'Pago por transferencia',
+            text: 'Recibirás instrucciones ficticias para completar la transferencia.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Continuar',
+            cancelButtonText: 'Cancelar',
+            confirmButtonColor: '#00bfff',
+            cancelButtonColor: '#d33',
+            background:'#0a1435',
+            color:'#fff'
+          }).then((result)=>{
+
+            if(result.isConfirmed){
+
+              ModCoreCart.clear();
+
+              Swal.fire({
+                title:'¡Pago realizado!',
+                text:'Revisa tu correo para las instrucciones de transferencia (simulado).',
+                icon:'success',
+                background:'#0a1435',
+                color:'#fff',
+                confirmButtonColor:'#00bfff'
+              }).then(()=>{
+                location.reload();
+              });
+
+            }
+
+          });
+
+        }
+        });
+
+        // modal controls
+        modalClose.addEventListener('click', hideModal);
+        modalCancel.addEventListener('click', hideModal);
+        modal.addEventListener('click', function(e){ if(e.target === modal) hideModal(); });
+
+        // handle modal form submit (simple validation)
+        modalForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const cardName = document.getElementById('card-name').value.trim();
+          const cardNumber = document.getElementById('card-number').value.replace(/\s+/g,'');
+          const cardExp = document.getElementById('card-exp').value.trim();
+          const cardCvv = document.getElementById('card-cvv').value.trim();
+          const billing = document.getElementById('billing').value.trim();
+          if(!cardName || cardNumber.length < 12 || cardCvv.length < 3 || !billing){
+            Swal.fire({
+                title:'Datos incorrectos',
+                text:'Completa los datos de la tarjeta correctamente.',
+                icon:'error',
+                background:'#0a1435',
+                color:'#fff',
+                confirmButtonColor:'#00bfff'
+            });
+            return;
+          }
+
+          // basic numeric check for card number
+          if(!/^\d{12,19}$/.test(cardNumber)){
+            Swal.fire({
+                title:'Tarjeta inválida',
+                text:'El número de tarjeta debe contener únicamente dígitos.',
+                icon:'error',
+                background:'#0a1435',
+                color:'#fff',
+                confirmButtonColor:'#00bfff'
+            });
+            return;
+          }
+
+          // simulate payment success
+          const orderId = 'MO' + Math.random().toString(36).slice(2,9).toUpperCase();
+          ModCoreCart.clear();
+          hideModal();
+          Swal.fire({
+            title:'¡Compra realizada!',
+            html: `
+                <b>ID de orden:</b><br>
+                ${orderId}<br><br>
+                Gracias por tu compra.
+            `,
+            icon:'success',
+            background:'#0a1435',
+            color:'#fff',
+            confirmButtonColor:'#00bfff'
+          }).then(()=>{
+            location.reload();
+          });
+        });
+      });
+  </script>
+</body>
+</html>
